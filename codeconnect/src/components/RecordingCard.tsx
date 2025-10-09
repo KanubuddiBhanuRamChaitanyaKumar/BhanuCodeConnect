@@ -16,10 +16,6 @@ function RecordingCard({ recording }: { recording: CallRecording }) {
     }
   };
 
-  const handlePlayButtonClick=async () =>{ 
-    window.open(recording.url, "_blank")
-  }
-
   const formattedStartTime = recording.start_time
     ? format(new Date(recording.start_time), "MMM d, yyyy, hh:mm a")
     : "Unknown";
@@ -52,7 +48,7 @@ function RecordingCard({ recording }: { recording: CallRecording }) {
       <CardContent>
         <div
           className="w-full aspect-video bg-muted/50 rounded-lg flex items-center justify-center cursor-pointer group"
-          onClick={handlePlayButtonClick}
+          onClick={() => window.open(recording.url, "_blank")}
         >
           <div className="size-12 rounded-full bg-background/90 flex items-center justify-center group-hover:bg-primary transition-colors">
             <PlayIcon className="size-6 text-muted-foreground group-hover:text-primary-foreground transition-colors" />
@@ -60,7 +56,7 @@ function RecordingCard({ recording }: { recording: CallRecording }) {
         </div>
       </CardContent>
       <CardFooter className="gap-2">
-        <Button className="flex-1" onClick={handlePlayButtonClick}>
+        <Button className="flex-1" onClick={() => window.open(recording.url, "_blank")}>
           <PlayIcon className="size-4 mr-2" />
           Play Recording
         </Button>
